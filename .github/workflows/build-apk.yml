@@ -1,0 +1,52 @@
+
+name: Build GameOpt APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '**-Android-Project.zip'
+      - 'android-project.zip'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Extract Android project
+        run: |
+          ZIP=$(find . -maxdepth 1 -name '*-Android-Project.zip' -o -name 'android-project.zip' | head -n 1)
+          if [ -z "$ZIP" ]; then
+            echo "No se encontró el ZIP del proyecto Android."
+            exit 1
+          fi
+          mkdir extracted
+          unzip "$ZIP" -d extracted
+          PROJECT_DIR=$(find extracted -name settings.gradle -o -name settings.gradle.kts | head -n 1 | xargs dirname)
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+
+      - name: Build APK
+        run: gradle --no-daemon -p "$PROJECT_DIR" assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ForgeAPK-debug-apk
+          path: '**/build/outputs/apk/debug/*.apk'
+          if-no-files-found: error
+          
