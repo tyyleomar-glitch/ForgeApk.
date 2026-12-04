@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"><meta name="theme-color" content="#0a0e16"><title>GameOpt Control Desk</title><style>
+:root{--go-red:#ff3158;--go-panel:rgba(10,14,22,.98)}
+#goFloat{width:58px;height:58px;border-radius:17px;border:1px solid #ff5576;background:linear-gradient(145deg,#29111b,#0b1019);color:#fff;font-size:24px;box-shadow:0 12px 34px #0009,0 0 22px color-mix(in srgb,var(--go-red) 45%,transparent)}
+#goOverlay{width:min(620px,calc(100vw - 28px));max-height:min(88vh,760px);overflow:auto;padding:0;border:1px solid #344154;border-radius:16px;background:var(--go-panel);box-shadow:0 26px 90px #000c,0 0 0 1px #ffffff08;color:#edf3fc;font-family:Inter,system-ui,sans-serif;backdrop-filter:blur(18px)}
+#goOverlay:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,var(--go-red),#7c9dff,transparent);pointer-events:none}
+#goOverlay[hidden]{display:none!important}
+.goHead{height:62px;box-sizing:border-box;padding:0 17px;margin:0;border-bottom:1px solid #263244;background:linear-gradient(90deg,#151d2a,#101722);cursor:move;touch-action:none}
+.goWindowBrand{display:flex;align-items:center;gap:11px}.goBrandMark{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,var(--go-red),#8e1735);font-size:19px;font-weight:1000;color:white;box-shadow:0 5px 18px color-mix(in srgb,var(--go-red) 30%,transparent)}
+.goBrand{font-size:12px;letter-spacing:2px;color:#f5f7fb;font-weight:950;text-shadow:none}.goWindowSub{font-size:8px;letter-spacing:1.5px;color:#718198;margin-top:4px}.goVersion{color:var(--go-red);margin-left:7px}.goHeadTools{gap:7px}.goWindowLive{font-size:8px;letter-spacing:1px;color:#8fa0b7;display:flex;align-items:center;gap:6px;margin-right:7px}.goWindowLive i,.goStatusPill i{width:6px;height:6px;border-radius:50%;background:#28d89a;box-shadow:0 0 9px #28d89a}.goSize{width:29px;height:29px;border:1px solid #344154;border-radius:8px;background:#1a2534;color:#d9e2ee;font-size:17px}.goSize:hover,#goClose:hover{border-color:var(--go-red);color:white;background:#29202a}#goClose{width:29px;height:29px;border:1px solid #344154;border-radius:8px;background:#1a2534;color:#d9e2ee;font-size:20px;line-height:1}
+.goDeskLayout{display:grid;grid-template-columns:54px minmax(0,1fr);min-height:300px}.goRail{background:#0b111b;border-right:1px solid #202c3d;display:flex;flex-direction:column;align-items:center;gap:11px;padding:17px 0}.goRailIcon{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;color:#74849a;font-size:16px;background:transparent}.goRailIcon.active{color:var(--go-red);background:color-mix(in srgb,var(--go-red) 13%,transparent);border:1px solid color-mix(in srgb,var(--go-red) 35%,transparent)}.goRailBottom{margin-top:auto;font-size:9px;letter-spacing:1px;color:#536176;font-weight:900}
+.goDeskMain{padding:19px 20px 13px;min-width:0}.goSectionHeading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.goSectionHeading small{font-size:8px;letter-spacing:1.8px;color:#7889a0;font-weight:800}.goSectionHeading h3{font-size:15px;margin:5px 0 0;color:#f0f4fa;letter-spacing:-.3px}.goStatusPill{font-size:8px;letter-spacing:.8px;color:#8cddbc;border:1px solid #245642;background:#10251f;border-radius:5px;padding:7px 9px;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.goHero{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:center;gap:16px;padding:12px 16px;border:1px solid #29374b;border-radius:12px;background:radial-gradient(ellipse at 17% 50%,color-mix(in srgb,var(--go-red) 11%,transparent),transparent 58%),linear-gradient(125deg,#151f2d,#101722 65%);position:relative;overflow:hidden}.goHero:after{content:"";position:absolute;right:0;top:0;width:110px;height:100%;background:repeating-linear-gradient(135deg,transparent 0 9px,#ffffff04 10px 11px);pointer-events:none}.goGauge{width:190px;aspect-ratio:1;height:auto;margin:0 auto;position:relative;padding:4px;border-radius:50%;background:radial-gradient(circle,#ffffff08 48%,color-mix(in srgb,var(--go-red) 10%,transparent) 70%,transparent 72%)}.goGauge svg{width:100%;height:100%;transform:rotate(-90deg)}.goTrack{fill:none;stroke:#303c4d;stroke-width:8}.goArc{fill:none;stroke:var(--go-red);stroke-width:8;stroke-linecap:round;stroke-dasharray:408;stroke-dashoffset:170;filter:drop-shadow(0 0 5px var(--go-red))}.goGaugeCenter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}#goFps{font-size:58px;line-height:1;font-weight:950;letter-spacing:-3px;color:#f7f9fc;text-shadow:0 0 20px color-mix(in srgb,var(--go-red) 30%,transparent)}.goFpsLabel{font-size:10px;letter-spacing:4px;color:var(--go-red);font-weight:900;margin-top:5px}#goFpsNote{font-size:8px;color:#8190a4;margin-top:6px;text-align:center}.goHeroInfo{position:relative;z-index:1}.goMetricTag{font-size:8px;letter-spacing:1.5px;color:var(--go-red);font-weight:900}.goHeroInfo h2{font-size:19px;line-height:1.2;margin:8px 0 6px;letter-spacing:-.6px}.goHeroInfo p{font-size:10px;color:#8392a6;line-height:1.5;margin:0 0 15px}.goInfoLine{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #293548;padding:9px 0 0;margin-top:8px;font-size:9px;color:#8190a4}.goInfoLine b{font-size:9px;color:#e4ebf5;letter-spacing:.4px;text-align:right}
+.goBottomGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:11px}.goMiniCard{padding:11px 12px;border:1px solid #293548;border-radius:9px;background:linear-gradient(145deg,#141f2d,#101722);min-width:0}.goMiniCard small{display:flex;align-items:center;gap:6px;font-size:8px;letter-spacing:1px;color:#8190a4;font-weight:800}.goMiniIcon{color:var(--go-red);font-size:12px}.goMiniCard b{display:block;margin-top:7px;font-size:12px;color:#eef3fa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.goMiniCard em{display:block;margin-top:4px;font-size:8px;font-style:normal;color:#6f7f94;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.goTruthCard{background:#111a27}
+.goCustomize{border:1px solid #293548;border-radius:9px;margin-top:11px;padding:0;background:#101722}.goCustomize summary{list-style:none;padding:11px 12px;font-size:9px;letter-spacing:.6px;color:#d6dfeb;font-weight:850;cursor:pointer;display:flex;align-items:center;gap:8px}.goCustomize summary::-webkit-details-marker{display:none}.goCustomize summary>span{color:var(--go-red);font-size:13px}.goCustomize summary small{margin-left:auto;font-size:7px;letter-spacing:1px;color:#6f7f94;font-weight:700}.goCustomizeBody{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:2px 12px 12px;border-top:1px solid #263244}.goCustomizeBody label{display:block;font-size:7px;letter-spacing:1.1px;color:#7f8fa4;margin:10px 0 7px}.goColors{display:flex;gap:9px;padding:0}.goColors button{width:19px;height:19px;border-radius:6px;border:2px solid #ffffff20;cursor:pointer}.goColors button:hover{outline:2px solid #ffffff70;outline-offset:2px}.goCustomize select{width:100%;background:#182333;color:#e8eef7;border:1px solid #344154;border-radius:7px;padding:8px;margin:0;font-size:9px}.goFoot{display:flex;justify-content:space-between;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid #202c3d;font-size:7px;letter-spacing:.7px;color:#63738a}.goLiveDot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#25d99b;margin-right:5px;box-shadow:0 0 7px #25d99b}
+body.lowend-lite #goOverlay{box-shadow:none;backdrop-filter:none}body.lowend-lite #goFloat{box-shadow:none}body.lowend-lite .goArc{filter:none}
+@media(max-width:560px){#goOverlay{width:calc(100vw - 16px);max-height:90vh;border-radius:13px}.goHead{height:55px;padding:0 10px}.goWindowSub{font-size:7px}.goWindowLive{display:none}.goDeskLayout{grid-template-columns:38px minmax(0,1fr)}.goRail{padding:12px 0;gap:8px}.goRailIcon{width:27px;height:27px}.goDeskMain{padding:13px 10px 10px}.goSectionHeading h3{font-size:13px}.goSectionHeading small{font-size:7px}.goStatusPill{font-size:7px;padding:6px}.goHero{grid-template-columns: minmax(115px,42%) minmax(0,1fr);gap:7px;padding:9px}.goGauge{width:min(100%,160px)}#goFps{font-size:44px}.goHeroInfo h2{font-size:14px}.goHeroInfo p{font-size:8px;margin-bottom:9px}.goInfoLine{font-size:8px;padding-top:7px;margin-top:6px}.goInfoLine b{font-size:8px}.goBottomGrid{gap:5px}.goMiniCard{padding:8px 6px}.goMiniCard small{font-size:6px;letter-spacing:.5px}.goMiniCard b{font-size:9px}.goMiniCard em{font-size:7px}.goCustomize summary{font-size:8px;padding:9px}.goCustomize summary small{font-size:6px}.goCustomizeBody{gap:8px;padding:0 9px 10px}.goColors{gap:6px}.goColors button{width:17px;height:17px}.goFoot{font-size:6px}}
+@media(max-width:370px){.goHero{grid-template-columns:1fr;text-align:center}.goGauge{width:145px}.goHeroInfo{padding:0 4px 5px}.goInfoLine{text-align:left}.goBottomGrid{grid-template-columns:1fr 1fr}.goTruthCard{grid-column:span 2}}
+
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent!important}body{font-family:Inter,system-ui,sans-serif}#goOverlay{position:fixed!important;left:8px!important;right:8px!important;top:8px!important;bottom:8px!important;width:auto!important;max-height:none!important;transform:none!important;margin:0!important;overflow:auto!important;box-sizing:border-box!important}#goClose{cursor:pointer}button,select{touch-action:manipulation}</style></head><body><section id="goOverlay" aria-label="Panel flotante GameOpt">
+ <div class="goHead" id="goDrag">
+  <div class="goWindowBrand"><div class="goBrandMark">G</div><div><div class="goBrand">GAMEOPT <span style="color:#fff">/</span> CONTROL DESK</div><div class="goWindowSub">PERFORMANCE CONSOLE <span class="goVersion">BUILD 5.3</span></div></div></div>
+  <div class="goHeadTools"><span class="goWindowLive"><i></i> LIVE</span><button class="goSize" id="goSmaller" type="button" aria-label="Hacer panel más pequeño">−</button><button class="goSize" id="goLarger" type="button" aria-label="Agrandar panel">+</button><button id="goClose" type="button" aria-label="Cerrar panel">×</button></div>
+ </div>
+ <div class="goDeskLayout">
+  <aside class="goRail"><div class="goRailIcon active">◉</div><div class="goRailIcon">▦</div><div class="goRailIcon">⌘</div><div class="goRailBottom">GO</div></aside>
+  <div class="goDeskMain">
+   <div class="goSectionHeading"><div><small>MONITORING / OVERVIEW</small><h3>Rendimiento en tiempo real</h3></div><span class="goStatusPill"><i></i> SISTEMA ACTIVO</span></div>
+   <div class="goHero">
+    <div class="goGauge">
+     <svg viewBox="0 0 150 150" aria-hidden="true"><circle class="goTrack" cx="75" cy="75" r="65"/><circle class="goArc" id="goArc" cx="75" cy="75" r="65"/></svg>
+     <div class="goGaugeCenter"><div id="goFps">--</div><div class="goFpsLabel">FPS</div><div id="goFpsNote">Esperando medición</div></div>
+    </div>
+    <div class="goHeroInfo"><div class="goMetricTag">INTERFAZ / FRAME RATE</div><h2>Monitor de fluidez</h2><p>Lectura de cuadros renderizados por GameOpt.</p><div class="goInfoLine"><span>Estado del monitor</span><b id="goMonitor">--</b></div><div class="goInfoLine"><span>Perfil activo</span><b id="goProfile">--</b></div></div>
+   </div>
+   <div class="goBottomGrid">
+    <div class="goMiniCard"><small><span class="goMiniIcon">◉</span> MONITOR</small><b id="goMonitorFoot">ESPERANDO</b><em>Estado de lectura</em></div>
+    <div class="goMiniCard"><small><span class="goMiniIcon">◈</span> PERFIL</small><b id="goProfileMini">AUTOMÁTICO</b><em>Configuración actual</em></div>
+    <div class="goMiniCard goTruthCard"><small><span class="goMiniIcon">i</span> PRECISIÓN</small><b>HTML LOCAL</b><em>No mide FPS internos del juego</em></div>
+   </div>
+   <details class="goCustomize"><summary><span>⚙</span> PERSONALIZAR APARIENCIA <small>COLOR · FONDO · TEMA</small></summary>
+    <div class="goCustomizeBody"><div><label>COLOR DE ACENTO</label><div class="goColors">
+     <button type="button" style="background:#ff3158" data-go-color="#ff3158" aria-label="Rojo"></button><button type="button" style="background:#3b9cff" data-go-color="#3b9cff" aria-label="Azul"></button><button type="button" style="background:#a77bff" data-go-color="#a77bff" aria-label="Morado"></button><button type="button" style="background:#21d6a0" data-go-color="#21d6a0" aria-label="Verde"></button><button type="button" style="background:#ffad45" data-go-color="#ffad45" aria-label="Naranja"></button>
+    </div></div><div><label>FONDO DEL PANEL</label><select id="goBg" aria-label="Fondo del panel"><option value="rgba(10,14,22,.98)">Graphite</option><option value="rgba(29,10,19,.98)">Crimson</option><option value="rgba(10,20,36,.98)">Midnight blue</option><option value="rgba(25,15,40,.98)">Violet</option></select></div></div>
+   </details>
+   <div class="goFoot"><span><i class="goLiveDot"></i> GAMEOPT ENGINE</span><span>ARRASTRA DESDE LA BARRA SUPERIOR</span></div>
+  </div>
+ </div>
+</section>
+<script>
+(()=>{
+ const panel=document.getElementById('goOverlay');
+ const close=document.getElementById('goClose');
+ const fps=document.getElementById('goFps');
+ const note=document.getElementById('goFpsNote');
+ const monitor=document.getElementById('goMonitor');
+ const foot=document.getElementById('goMonitorFoot');
+ if(fps)fps.textContent='--';
+ if(note)note.textContent='FPS internos de Free Fire no accesibles';
+ if(monitor)monitor.textContent='PANEL ACTIVO';
+ if(foot)foot.textContent='ACTIVO';
+ document.getElementById('goProfile').textContent='ANDROID';
+ document.getElementById('goProfileMini').textContent='CONTROL DESK';
+ if(close)close.addEventListener('click',()=>GameOptOverlay.close());
+ let width=620;
+ const resize=()=>{panel.style.width='min('+width+'px,calc(100vw - 16px))';};
+ document.getElementById('goLarger').addEventListener('click',()=>{width=Math.min(760,width+40);resize();});
+ document.getElementById('goSmaller').addEventListener('click',()=>{width=Math.max(320,width-40);resize();});
+ document.querySelectorAll('[data-go-color]').forEach(b=>b.addEventListener('click',()=>document.documentElement.style.setProperty('--go-red',b.dataset.goColor)));
+ document.getElementById('goBg').addEventListener('change',e=>document.documentElement.style.setProperty('--go-panel',e.target.value));
+ const head=document.getElementById('goDrag');let drag=null;
+ head.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const r=panel.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};head.setPointerCapture(e.pointerId);});
+ head.addEventListener('pointermove',e=>{if(!drag)return;panel.style.left=Math.max(0,Math.min(innerWidth-panel.offsetWidth,e.clientX-drag.x))+'px';panel.style.top=Math.max(0,Math.min(innerHeight-panel.offsetHeight,e.clientY-drag.y))+'px';panel.style.right='auto';panel.style.bottom='auto';});
+ head.addEventListener('pointerup',()=>drag=null);head.addEventListener('pointercancel',()=>drag=null);
+})();
+</script></body></html>

@@ -1,0 +1,1 @@
+Este proyecto Android fue preparado por ForgeAPK Studio 2.2. Sube el contenido del ZIP a la raiz de un repositorio GitHub. Abre Actions, ejecuta Build APK from ZIP Project y descarga el artefacto APK-Android. El proyecto debe ser un proyecto Android Gradle valido.
